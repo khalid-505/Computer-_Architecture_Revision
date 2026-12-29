@@ -18,6 +18,7 @@ window.MindMapsUI = (function () {
           <button class="btn btn-sm ${activeCh==='ch1'?'btn-primary':''}" onclick="MindMapsUI.setCh('ch1')">Chapter 1</button>
           <button class="btn btn-sm ${activeCh==='ch2'?'btn-primary':''}" onclick="MindMapsUI.setCh('ch2')">Chapter 2</button>
           <button class="btn btn-sm ${activeCh==='ch3'?'btn-primary':''}" onclick="MindMapsUI.setCh('ch3')">Chapter 3</button>
+          <button class="btn btn-sm ${activeCh==='ch4'?'btn-primary':''}" onclick="MindMapsUI.setCh('ch4')">Chapter 4</button>
         </div>
       </div>
 

@@ -18,7 +18,7 @@ window.App = (function () {
     ch1: 'Chapter 1: RTL & Microoperations',
     ch2: 'Chapter 2: Basic Computer Design',
     ch3: 'Chapter 3: Programming & Assembler',
-    bonus: 'ملحق Memory Hierarchy & Cache',
+    ch4: 'Chapter 4: Memory Organization',
     simulator: 'معمل المحاكاة و Assembly',
     decoder: 'فك تشفير أوامر 16-bit (Hex/Binary)',
     mindmaps: 'الخرائط الذهنية التفاعلية',
@@ -144,7 +144,7 @@ window.App = (function () {
 
     if (view === 'dashboard') renderDashboard(mc);
     else if (view === 'focus') renderFocusMap(mc);
-    else if (['ch1','ch2','ch3','bonus'].includes(view)) renderChapter(mc, view);
+    else if (['ch1','ch2','ch3','ch4'].includes(view)) renderChapter(mc, view);
     else if (view === 'simulator') window.Simulator.render(mc, opts && opts.preset);
     else if (view === 'decoder') renderDecoder(mc);
     else if (view === 'mindmaps') window.MindMapsUI.render(mc);
@@ -175,11 +175,12 @@ window.App = (function () {
       </div>
 
       <div class="card">
-        <h3 class="card-title">🗺️ خطة المذاكرة الموصى بها لليلة الامتحان</h3>
-        <div class="grid-3 mt-2">
-          <div class="quick-portal" onclick="App.navigate('ch1')"><div class="quick-portal-icon">1️⃣</div><h3>Chapter 1: RTL &amp; Circuits</h3><p>ارسم واتحكم في Adder-Subtractor و Arithmetic Circuit و Bus MUX و Shift Overflow.</p></div>
-          <div class="quick-portal" onclick="App.navigate('ch2')"><div class="quick-portal-icon">2️⃣</div><h3>Chapter 2: Basic Computer</h3><p>أعلى وزن في الامتحانات (42%): تصنيف الـ Hex، أحجام المسجلات، دورة T0–T5، ومعادلات AR/PC.</p></div>
-          <div class="quick-portal" onclick="App.navigate('ch3')"><div class="quick-portal-icon">3️⃣</div><h3>Chapter 3: Assembly</h3><p>الأسئلة المقالية بـ 10 درجات: Symbol Table، ترجمة Hex، وكتابة A−B+2C و Loops.</p></div>
+        <h3 class="card-title">🗺️ خطة المذاكرة الموصى بها لليلة الامتحان (4 شباتر كاملة)</h3>
+        <div class="grid-4 mt-2">
+          <div class="quick-portal" onclick="App.navigate('ch1')"><div class="quick-portal-icon">1️⃣</div><h3>Ch 1: RTL &amp; Circuits</h3><p>ارسم واتحكم في Adder-Subtractor و Arithmetic Circuit و Bus MUX و Shift Overflow.</p></div>
+          <div class="quick-portal" onclick="App.navigate('ch2')"><div class="quick-portal-icon">2️⃣</div><h3>Ch 2: Basic Computer</h3><p>أعلى وزن (49%): تصنيف Hex، أحجام المسجلات، دورة T0–T5، ومعادلات AR/PC.</p></div>
+          <div class="quick-portal" onclick="App.navigate('ch3')"><div class="quick-portal-icon">3️⃣</div><h3>Ch 3: Assembly</h3><p>المقالي بـ 10 درجات: Symbol Table، ترجمة Hex، وكتابة A−B+2C و Loops.</p></div>
+          <div class="quick-portal" onclick="App.navigate('ch4')"><div class="quick-portal-icon">4️⃣</div><h3>Ch 4: Memory Org.</h3><p>RAM/ROM، الهرم الذاكري، 8 أوضاع عنونة، Cache Mapping و AMAT.</p></div>
         </div>
       </div>
 
@@ -192,7 +193,7 @@ window.App = (function () {
             <button class="btn btn-sm btn-warning" onclick="App.navigate('cheatsheet')">📄 ورقة ليلة الامتحان (Print)</button>
             <button class="btn btn-sm" onclick="App.navigate('mindmaps')">🧠 الخرائط الذهنية</button>
             <button class="btn btn-sm" onclick="App.navigate('flashcards')">🗂️ بطاقات الحفظ السريع</button>
-            <button class="btn btn-sm" onclick="App.navigate('bonus')">★ ملحق Cache &amp; RAM</button>
+            <button class="btn btn-sm" onclick="App.navigate('ch4')">4️⃣ Ch 4: Memory &amp; Cache</button>
           </div>
         </div>
         <div class="card" style="margin:0">
@@ -231,7 +232,7 @@ window.App = (function () {
       <div class="flex gap-2 mb-2 no-print">
         <button class="btn btn-sm" onclick="document.querySelectorAll('.topic-card').forEach(c=>c.classList.add('open'))">⊞ افتح كل الدروس</button>
         <button class="btn btn-sm" onclick="document.querySelectorAll('.topic-card').forEach(c=>c.classList.remove('open'))">⊟ اطوِ الكل</button>
-        ${chId !== 'bonus' ? `<button class="btn btn-sm btn-warning" onclick="MindMapsUI.setCh('${chId}'); App.navigate('mindmaps')">🧠 الخريطة الذهنية للشابتر</button>` : ''}
+        <button class="btn btn-sm btn-warning" onclick="MindMapsUI.setCh('${chId}'); App.navigate('mindmaps')">🧠 الخريطة الذهنية للشابتر</button>
       </div>
 
       ${ch.topics.map(t => `
@@ -252,7 +253,7 @@ window.App = (function () {
   /* ---------------- FOCUS HEATMAP (REAL DATA FROM 7 EXAMS!) ---------------- */
   function renderFocusMap(mc) {
     const exams = window.EXAMS_DATA || [];
-    const chTotals = { Ch1: 0, Ch2: 0, Ch3: 0, Bonus: 0 };
+    const chTotals = { Ch1: 0, Ch2: 0, Ch3: 0, Ch4: 0 };
     const topicMap = {};
     let totalQ = 0;
 
@@ -267,10 +268,10 @@ window.App = (function () {
     });
 
     const sortedTopics = Object.entries(topicMap).sort((a, b) => b[1].count - a[1].count);
-    const chColors = { Ch1: '#38bdf8', Ch2: '#818cf8', Ch3: '#34d399', Bonus: '#fbbf24' };
+    const chColors = { Ch1: '#38bdf8', Ch2: '#818cf8', Ch3: '#34d399', Ch4: '#fbbf24' };
 
     const matrixRows = exams.map(ex => {
-      const c = { Ch1: 0, Ch2: 0, Ch3: 0, Bonus: 0 };
+      const c = { Ch1: 0, Ch2: 0, Ch3: 0, Ch4: 0 };
       ex.questions.forEach(q => c[q.ch]++);
       const cell = (n) => {
         const alpha = Math.min(0.65, n / 22);
@@ -278,7 +279,7 @@ window.App = (function () {
       };
       return `<tr>
         <td><strong>${ex.type === 'Final' ? '🎓' : '⏱'} ${ex.title.replace(' Exam','')}</strong><br><small class="muted">${ex.date}</small></td>
-        ${cell(c.Ch1)}${cell(c.Ch2)}${cell(c.Ch3)}${cell(c.Bonus)}
+        ${cell(c.Ch1)}${cell(c.Ch2)}${cell(c.Ch3)}${cell(c.Ch4)}
         <td class="heatmap-cell accent">${ex.questions.length}</td>
       </tr>`;
     }).join('');
@@ -318,7 +319,7 @@ window.App = (function () {
         <h3 class="card-title">🗓️ Heatmap: عدد أسئلة كل شابتر في كل امتحان</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>الامتحان</th><th class="text-center">Ch 1</th><th class="text-center">Ch 2</th><th class="text-center">Ch 3</th><th class="text-center">Bonus Cache</th><th class="text-center">الإجمالي</th></tr></thead>
+            <thead><tr><th>الامتحان</th><th class="text-center">Ch 1</th><th class="text-center">Ch 2</th><th class="text-center">Ch 3</th><th class="text-center">Ch 4</th><th class="text-center">الإجمالي</th></tr></thead>
             <tbody>${matrixRows}</tbody>
           </table>
         </div>
@@ -413,7 +414,7 @@ window.App = (function () {
           <p>اضغط على البطاقة عشان تتقلب وتشوف الإجابة! (${progress.masteredCards.length}/${all.length} محفوظة)</p>
         </div>
         <div class="flex flex-wrap gap-1">
-          ${['All','Ch1','Ch2','Ch3','Bonus'].map(c => `<button class="btn btn-sm ${fcFilter===c?'btn-primary':''}" onclick="App.setFCFilter('${c}')">${c}</button>`).join('')}
+          ${['All','Ch1','Ch2','Ch3','Ch4'].map(c => `<button class="btn btn-sm ${fcFilter===c?'btn-primary':''}" onclick="App.setFCFilter('${c}')">${c}</button>`).join('')}
         </div>
       </div>
       <div class="flashcard-stage">
@@ -511,13 +512,30 @@ window.App = (function () {
           </div>
         </div>
         <div class="cs-card">
-          <h3><span>8. Assembly &amp; Assembler + Cache</span><span class="badge">Ch3+★</span></h3>
+          <h3><span>8. Assembly &amp; Two-Pass Assembler</span><span class="badge">Ch3</span></h3>
           <div style="font-size:0.83rem">
             • <code>X=0;</code> → <code>CLA; STA X</code> | <code>A-B</code> → <code>LDA B; CMA; INC; ADD A</code><br>
             • Indirect: <code>ADD X I</code> (حرف I في الآخر)<br>
             • Pass 1 → <strong>Symbol Table</strong> | Pass 2 → <strong>Binary/Hex</strong><br>
-            • عدّ LC بالـ <strong>Hex</strong> (بعد 109 ← <code>10A</code>)، و<code>ORG</code> لا يُعدّ!<br>
-            • AMAT = <code>h·Tc + (1−h)·(Tc+Tm)</code>
+            • عدّ LC بالـ <strong>Hex</strong> (بعد 109 ← <code>10A</code>)، و<code>ORG</code> لا يُعدّ!
+          </div>
+        </div>
+        <div class="cs-card">
+          <h3><span>9. Memory Org. &amp; 8 Addressing Modes</span><span class="badge badge-warning">Ch4</span></h3>
+          <div style="font-size:0.82rem">
+            • <strong>DRAM</strong>: Capacitors/Refresh/أرخص (RAM) | <strong>SRAM</strong>: D-FF/أسرع (Cache)<br>
+            • <strong>EPROM</strong>: أداة UV | <strong>EEPROM</strong>: كهربائي بايت ببايت (Non-volatile) | <strong>Flash</strong>: Blocks (أسرع)<br>
+            • Word vs Byte: اضرب في <code>W/8</code> لو Byte-addressable<br>
+            • Relative: <code>EA=PC+ADR</code> | Indexed: <code>EA=XR+ADR</code> | Inc: after | Dec: before
+          </div>
+        </div>
+        <div class="cs-card">
+          <h3><span>10. Cache Mapping &amp; AMAT</span><span class="badge badge-warning">Ch4</span></h3>
+          <div style="font-size:0.82rem">
+            • <strong>AMAT</strong>: <code>h·Tc + (1−h)·(Tc+Tm)</code> (Sequential)<br>
+            • <strong>Associative</strong>: Argument Reg • أي مكان • <strong>FIFO</strong><br>
+            • <strong>Direct</strong>: <code>Y = X mod N</code> • <code>[Tag | Block | Word]</code><br>
+            • <strong>Set-Assoc (N-way)</strong>: <code>Sets = Blocks/N</code> • <code>[Tag | Set | Word]</code>
           </div>
         </div>
       </div>`;

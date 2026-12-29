@@ -148,7 +148,7 @@ window.ExamsUI = (function () {
             🌐 ${translateAll ? 'إخفاء كل الترجمات' : 'ترجم كل الأسئلة'}
           </button>
           <select class="form-select" style="padding:0.35rem 0.6rem;font-size:0.82rem" onchange="ExamsUI.setChapterFilter(this.value)">
-            ${['All','Ch1','Ch2','Ch3','Bonus'].map(c => `<option value="${c}" ${c===chapterFilter?'selected':''}>${c==='All'?'كل الشباتر':c}</option>`).join('')}
+            ${['All','Ch1','Ch2','Ch3','Ch4'].map(c => `<option value="${c}" ${c===chapterFilter?'selected':''}>${c==='All'?'كل الشباتر':c}</option>`).join('')}
           </select>
         </div>
       </div>

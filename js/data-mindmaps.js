@@ -194,5 +194,66 @@ window.MINDMAPS_DATA = {
         ]
       }
     ]
+  },
+
+  ch4: {
+    id: 'ch4',
+    title: 'Chapter 4: Memory Organization',
+    subtitle: 'تنظيم الذاكرة (RAM/ROM، الهرم، أوضاع العنونة الـ 8، و Cache Mapping) — اضغط على أي عنصر للشرح السريع',
+    root: 'Chapter 4: Memory Organization & Cache',
+    branches: [
+      {
+        title: '1. Types of Memory (RAM & ROM)',
+        color: '#38bdf8',
+        hot: 'Final 2026',
+        items: [
+          { label: 'DRAM (Main Memory)', code: 'Capacitors + Refresh', note: 'مكثفات صغيرة تسرّب الشحنة وتحتاج <strong>Recharge/Refresh</strong> كل بضعة ملّي ثانية. مميزاتها: أعلى كثافة، أقل طاقة، <strong>أرخص</strong>، وحرارة أقل من SRAM.' },
+          { label: 'SRAM (Cache Memory)', code: 'D Flip-Flops, No Refresh', note: 'تحتفظ بالبيانات طالما الكهرباء واصلة. تشبه <strong>D flip-flops</strong>، أسرع وأغلى بكثير، تُستخدم للـ <strong>Cache</strong>.' },
+          { label: 'ROM & PROM', code: 'Non-volatile | Fuses', note: '<strong>ROM</strong>: مبرمجة مصنعياً (boot/embedded). <strong>PROM</strong>: تُبرمج مرة واحدة بحرق فيوزات ولا تتغير بعدها.' },
+          { label: 'EPROM vs EEPROM ★', code: 'UV Tool vs Electric Field', note: '<strong>EPROM</strong>: تحتاج <strong>أداة UV خاصة</strong> وتُمسح بالكامل. <strong>EEPROM</strong>: <strong>لا تحتاج أداة خاصة</strong>، تُمسح بمجال كهربائي <strong>بايت ببايت</strong>.' },
+          { label: 'Flash Memory', code: 'Block Erasable', note: 'تعتمد على EEPROM لكن تُمسح وتُكتب على شكل <strong>Blocks</strong> كاملة، لذلك هي <strong>أسرع من EEPROM</strong>.' }
+        ]
+      },
+      {
+        title: '2. Hierarchy & Memory Addressing',
+        color: '#818cf8',
+        hot: 'مهم جداً',
+        items: [
+          { label: 'Memory Hierarchy', code: 'Regs > Cache > RAM > SSD > HDD > Optical', note: 'كلما صعدنا للأعلى: <strong>أسرع + أغلى (More costly) + أصغر حجماً (Smaller in size)</strong>.' },
+          { label: 'Word vs Byte Addressable ★', code: '2M×32 → 21b / 23b', note: '<strong>Word-addressable</strong>: كل كلمة عنوان (مثال: 8M×16 → 2²³ = <strong>23 bit</strong>).<br><strong>Byte-addressable</strong>: كل بايت عنوان (8M×2 = 2²⁴ = <strong>24 bit</strong>).' }
+        ]
+      },
+      {
+        title: '3. The 8 Addressing Modes',
+        color: '#34d399',
+        hot: 'مقالي 10 درجات',
+        items: [
+          { label: 'Immediate & Register', code: 'LD #NBR | LD R1', note: '<strong>Immediate</strong>: الـ Operand داخل التعليمة نفسها.<br><strong>Register</strong>: الـ Operand داخل مسجل (<code>k</code> بت تختار <code>2^k</code> مسجل).' },
+          { label: 'Reg-Indirect & Auto Inc/Dec', code: 'LD (R1) | LD (R1)+', note: '<strong>Reg Indirect</strong>: المسجل يحوي العنوان.<br><strong>Auto-increment</strong>: يُستخدم العنوان أولاً ثم يُزاد.<br><strong>Auto-decrement</strong>: يُنقص أولاً ثم يُستخدم!' },
+          { label: 'Direct & Indirect', code: 'LD ADR | LD @ADR', note: '<strong>Direct</strong>: <code>EA = ADR</code> (وصول واحد).<br><strong>Indirect</strong>: <code>EA = M[ADR]</code> (وصولين للذاكرة).' },
+          { label: 'Relative & Indexed', code: 'EA = PC+ADR | EA = XR+ADR', note: '<strong>Relative</strong>: يُجمع <code>PC</code> (بعد Fetch!) على ADR.<br><strong>Indexed</strong>: يُجمع <code>XR</code> على ADR.' }
+        ]
+      },
+      {
+        title: '4. Cache Memory & AMAT',
+        color: '#fbbf24',
+        hot: 'Final 2026',
+        items: [
+          { label: 'Locality of Reference', code: 'Access X ⇒ Soon X+1', note: 'البيانات المستخدمة غالباً متجاورة، لذا عند الـ Miss نجلب البلوك بالكامل (<code>X, X+1, X+2...</code>) إلى الكاش.' },
+          { label: 'Hit / Miss / Ratio', code: 'Miss Ratio = 1 − Hit Ratio', note: '<strong>Hit</strong>: الكلمة موجودة في الكاش. <strong>Miss</strong>: غير موجودة فتُجلب من RAM.' },
+          { label: 'AMAT Formula ★', code: 'h·Tc + (1−h)·(Tc+Tm)', note: 'مثال السلايد: 100ns, 1000ns, h=0.9 ⇒ <strong>200 ns</strong>.<br>مثال Final 2026: 20ns, 100ns, h=0.7 ⇒ <strong>50 ns</strong>.' }
+        ]
+      },
+      {
+        title: '5. Cache Mapping (3 Schemes)',
+        color: '#fb7185',
+        hot: '4–5 أسئلة في الفاينل',
+        items: [
+          { label: 'Associative Mapping', code: 'Any word anywhere | FIFO', note: 'يخزن العنوان والبيانات معاً في الكاش. يبحث بالتوازي عن التطابق. عند الامتلاء يستخدم سياسة استبدال <strong>FIFO</strong>.' },
+          { label: 'Direct Mapping ★', code: 'Y = X mod N | [Tag|Block|Word]', note: '<code>Word = log₂(BlockSize)</code> | <code>Block = log₂(#CacheBlocks)</code> | <code>Tag = Addr − Block − Word</code>.' },
+          { label: 'Set-Associative (N-way)', code: 'Sets = Blocks / N | [Tag|Set|Word]', note: 'حل مشكلة تعارض Direct Mapping! مثال 64M, 64W/blk, 16K blks, 4-way ⇒ <code>Tag=8, Set=12, Word=6</code>.' }
+        ]
+      }
+    ]
   }
 };

@@ -1,6 +1,6 @@
 /* ============================================================
    Chapters Data — Complete Smart AR + EN Summaries
-   Chapters 1, 2, 3 + Bonus Memory & Cache Section
+   Chapters 1, 2, 3 & 4 (Memory Organization & Cache)
    ============================================================ */
 window.CHAPTERS_DATA = {
   ch1: {
@@ -550,54 +550,170 @@ HLT</pre>
     ]
   },
 
-  bonus: {
-    id: 'bonus',
-    num: '★',
-    title: 'Bonus: Memory Hierarchy, RAM/ROM & Direct Cache Mapping',
-    arTitle: 'ملحق الذاكرة والكاش (أسئلة ظهرت في Final Spring 2026!)',
-    slides: 'Final #1 Q16, 19–23, 44–47',
-    examWeight: '≈ 5% (Final #1)',
+  ch4: {
+    id: 'ch4',
+    num: '04',
+    title: 'Chapter 4: Memory Organization',
+    arTitle: 'تنظيم الذاكرة (RAM/ROM، أوضاع العنونة، والكاش)',
+    slides: 'Slides 1 – 33',
+    examWeight: '≈ 12% (Final + Addressing)',
     color: '#fbbf24',
-    intro: 'الأسئلة دي ظهرت في <strong>Final Spring 2026 (CS221/CS321)</strong> ومش موجودة جوه ملف الـ 3 شباتر المرفق — فضفناها هنا كاملة بالملخص والآلة الحاسبة عشان متفقدش ولا نص درجة!',
+    intro: 'الشابتر ده بيغطي أنواع الذاكرة (<strong>RAM / ROM</strong>)، الهرم الذاكري (<strong>Memory Hierarchy</strong>)، الفرق بين <strong>Word</strong> و<strong>Byte-addressable</strong>، الـ <strong>8 Addressing Modes</strong> بالمسألة الرقمية الكاملة، وكل تفاصيل <strong>Cache Memory</strong> وطرق الربط التلاتة (<strong>Associative, Direct, Set-Associative</strong>) مع آلة حاسبة ومخططات SVG تفاعلية!',
     topics: [
       {
-        id: 'b-t1',
-        title: '1. SRAM vs DRAM & EPROM vs EEPROM & Memory Hierarchy',
-        hot: 'Final 2026',
+        id: 'c4-t1',
+        title: '1. أنواع الذاكرة: RAM (DRAM vs SRAM) و ROM (5 أنواع)',
+        hot: 'Final 2026 (3 أسئلة!)',
         open: true,
         html: `
+          <p>سرعة الذاكرة لازم تواكب سرعة الـ CPU وإلا الذاكرة بتتحول إلى <strong>عنق زجاجة (Bottleneck)</strong>. الذاكرة الرئيسية نوعين: <strong>RAM</strong> (متطايرة — volatile، قراءة وكتابة، لتخزين البرامج والبيانات أثناء التشغيل) و<strong>ROM</strong> (غير متطايرة — non-volatile، لتخزين برنامج الـ Boot والأنظمة المدمجة زي: <em>Toys, Automobiles, Calculators, Printers</em>).</p>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>النوع</th><th>المميزات الأساسية اللي بتيجي في الاختيارات</th></tr></thead>
+              <thead><tr><th>المقارنة</th><th>DRAM (Dynamic RAM)</th><th>SRAM (Static RAM)</th></tr></thead>
               <tbody>
-                <tr><td><strong>Memory Hierarchy</strong></td><td>Registers أصغر حجماً وأسرع من Cache ← Cache أسرع من RAM ← RAM أسرع من Disk.</td></tr>
-                <tr><td><strong>SRAM (Static RAM)</strong></td><td>تتكون من دوائر تشبه <strong>D Flip-Flops</strong>، أسرع وأغلى، تُستخدم كـ <strong>Cache Memory</strong>.</td></tr>
-                <tr><td><strong>DRAM (Dynamic RAM)</strong></td><td>تحتاج Refresh، <strong>أرخص (Less expensive)</strong> من SRAM، تُستخدم كـ <strong>Main Memory (RAM)</strong>.</td></tr>
-                <tr><td><strong>EPROM</strong></td><td>تحتاج أداة خاصة للمسح (أشعة فوق بنفسجية <strong>UV light</strong>).</td></tr>
-                <tr><td><strong>EEPROM</strong></td><td>تُمسح كهربائياً (<strong>لا</strong> تحتاج UV light أو أداة خاصة!) وهي <strong>Non-volatile</strong> (لا تفقد البيانات عند فصل الكهرباء) وتُبرمج عدة مرات.</td></tr>
+                <tr><td><strong>التكوين الداخلي</strong></td><td>مكثفات صغيرة تسرّب الكهرباء (Capacitors)</td><td>دوائر تشبه <strong>D Flip-Flops</strong></td></tr>
+                <tr><td><strong>الإنعاش (Refresh)</strong></td><td>تحتاج <strong>Recharge</strong> كل بضعة ملّي ثانية</td><td>لا تحتاج Recharge طالما الكهرباء واصلة</td></tr>
+                <tr><td><strong>السرعة</strong></td><td>أبطأ نسبياً</td><td><strong>أسرع (Faster)</strong></td></tr>
+                <tr><td><strong>التكلفة والكثافة</strong></td><td><strong>أرخص (Less expensive)</strong>، كثافة أعلى، طاقة وحرارة أقل</td><td>أغلى بكثير (Much more expensive)</td></tr>
+                <tr><td><strong>الاستخدام</strong></td><td><strong>Main Memory (RAM)</strong></td><td><strong>Cache Memory</strong></td></tr>
               </tbody>
             </table>
           </div>
-          <div class="callout callout-success">
-            <strong>📐 Word-Addressable vs Byte-Addressable (مثال 8M × 16):</strong><br>
-            • <strong>Word-addressable</strong>: عدد الكلمات = <code>8M = 2³ × 2²⁰ = 2²³</code> → تحتاج <strong>23 bit</strong> (في PDF الاختيار مكتوب <code>2²³</code>).<br>
-            • <strong>Byte-addressable</strong>: كل كلمة 16-bit = <strong>2 bytes</strong> ⇒ عدد البايتات = <code>8M × 2 = 16M = 2²⁴</code> → تحتاج <strong>24 bit</strong> (مكتوب <code>2²⁴</code>).
+          <h4 class="mt-2">أنواع الـ ROM الخمسة (Slide 6–7):</h4>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>النوع</th><th>البرمجة والمسح (Erasing)</th><th>نقطة امتحان مضمونة</th></tr></thead>
+              <tbody>
+                <tr><td><strong>ROM</strong></td><td>Hardwired من المصنع — لا تتغير</td><td>Non-volatile</td></tr>
+                <tr><td><strong>PROM</strong></td><td>يبرمجها المستخدم <strong>مرة واحدة فقط</strong> (حرق Fuses)</td><td>لا يمكن تعديلها بعد البرمجة</td></tr>
+                <tr><td><strong>EPROM</strong></td><td>تُبرمج وتُعاد برمجتها؛ تُمسح بـ <strong>أداة خاصة تصدر UV Light</strong></td><td>يجب مسح الشريحة بالكامل أولاً</td></tr>
+                <tr><td><strong>EEPROM</strong></td><td><strong>لا تحتاج أداة خاصة!</strong> تُمسح بمجال كهربائي</td><td><strong>Non-volatile</strong>، تُمسح <strong>byte by byte</strong></td></tr>
+                <tr><td><strong>Flash Memory</strong></td><td>أساساً EEPROM لكن تُمسح وتُكتب على شكل <strong>Blocks</strong></td><td><strong>أسرع من EEPROM</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout-warning">
+            <strong>⚠️ سؤال Final Spring 2026:</strong> العبارة <em>"EEPROM needs a special tool for erasure"</em> هي <strong>خطأ (NOT correct)</strong>! اللي بتحتاج أداة خاصة (UV) هي <strong>EPROM</strong>.
           </div>
         `
       },
       {
-        id: 'b-t2',
-        title: '2. معادلة AMAT (Average Access Time) + Direct Cache Mapping Calculator',
-        hot: 'Final 2026 (5 أسئلة!)',
+        id: 'c4-t2',
+        title: '2. الهرم الذاكري (The Memory Hierarchy) — Slide 8',
+        hot: 'Final 2026',
         open: true,
         html: `
-          <div class="callout">
-            <strong>⏱️ معادلة متوسط زمن الوصول (AMAT) — طريقة د. نهى (Sequential):</strong><br>
-            <code>AMAT = h × Tc + (1 − h) × (Tc + Tm)</code><br>
-            مثال Final 2026: <code>Tc = 20ns, Tm = 100ns, h = 0.7</code> ⇒ <code>0.7×20 + 0.3×(20+100) = 14 + 36 = 50 ns</code>!<br>
-            <small class="muted">(ملحوظة: لو النظام Parallel access تكون 44 ns، لكن في مفتاح د. نهى الإجابة المعتمدة هي <strong>50 ns</strong>).</small>
+          <p>اضغط على أي طبقة في الهرم عشان تشوف سرعتها وحجمها وتكلفتها والتقنية المستخدمة فيها:</p>
+          [[DIAGRAM:memory-hierarchy]]
+        `
+      },
+      {
+        id: 'c4-t3',
+        title: '3. عنونة الذاكرة: Word-Addressable مقابل Byte-Addressable (Slides 10–12)',
+        hot: 'Final 2026 (سؤالين!)',
+        open: true,
+        html: `
+          <div class="grid-2">
+            <div class="card" style="margin:0">
+              <strong class="accent">Word-Addressable</strong>
+              <p class="secondary" style="font-size:0.89rem;margin:0.35rem 0 0">كل <strong>Word</strong> (صف كامل من البتات) ليها عنوان مستقل.<br>عدد العناوين = عدد الكلمات فقط.</p>
+            </div>
+            <div class="card" style="margin:0">
+              <strong class="warning">Byte-Addressable</strong>
+              <p class="secondary" style="font-size:0.89rem;margin:0.35rem 0 0">كل <strong>Byte (8 bits)</strong> ليه عنوان مستقل.<br>عدد العناوين = عدد الكلمات × (عدد البايتات في الكلمة).</p>
+            </div>
           </div>
-          <h4 class="mt-3">🧮 آلة حاسبة تفاعلية: Direct Cache Mapping &amp; AMAT</h4>
+          <div class="callout callout-success mt-2">
+            <strong>📐 أمثلة محلولة (السلايد + الفاينل):</strong><br>
+            • <strong>مثال Slide 12 (<code>2M × 32</code> — الكلمة = 4 Bytes):</strong><br>
+            &nbsp;&nbsp;أ) Word-addressable: <code>2¹ × 2²⁰ = 2²¹</code> words ⇒ <strong>21 bits</strong>.<br>
+            &nbsp;&nbsp;ب) Byte-addressable: <code>2M × 4 = 2¹ × 2²⁰ × 2² = 2²³</code> bytes ⇒ <strong>23 bits</strong>.<br>
+            • <strong>مثال Final 2026 (<code>8M × 16</code> — الكلمة = 2 Bytes):</strong><br>
+            &nbsp;&nbsp;أ) Word-addressable: <code>2³ × 2²⁰ = 2²³</code> words (23 bits) | ب) Byte-addressable: <code>2³ × 2²⁰ × 2¹ = 2²⁴</code> bytes (24 bits).
+          </div>
+        `
+      },
+      {
+        id: 'c4-t4',
+        title: '4. أوضاع العنونة الثمانية (The 8 Addressing Modes) + مسألة Slide 18 التفاعلية',
+        hot: 'مقالي مضمون!',
+        open: false,
+        html: `
+          <p>الأمر بيتقسم إلى <code>[Opcode | Mode | Address]</code>. خانة الـ <strong>Mode</strong> بتحدد قاعدة حساب الـ <strong>Effective Address (EA)</strong> للـ operand:</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Mode</th><th>المثال</th><th>القاعدة / حساب EA</th><th>ملاحظة ذهبية</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><strong>Immediate</strong></td><td><code>LD #NBR</code></td><td>الـ operand جوه التعليمة نفسها</td><td>مفيد لتهيئة المسجل بقيمة ثابتة</td></tr>
+                <tr><td>2</td><td><strong>Register</strong></td><td><code>LD R1</code></td><td>الـ operand جوه المسجل نفسه</td><td><code>k</code> bits تختار <code>2^k</code> مسجل</td></tr>
+                <tr><td>3</td><td><strong>Register Indirect</strong></td><td><code>LD (R1)</code></td><td><code>EA = R1</code></td><td>المسجل يحتوي <em>عنوان</em> البيانات</td></tr>
+                <tr><td>4a</td><td><strong>Auto-increment</strong></td><td><code>LD (R1)+</code></td><td><code>EA = R1</code> ثم <code>R1 ← R1 + 1</code></td><td>يُستخدم أولاً ثم يزيد <strong>(after)</strong></td></tr>
+                <tr><td>4b</td><td><strong>Auto-decrement</strong></td><td><code>LD -(R1)</code></td><td><code>R1 ← R1 − 1</code> ثم <code>EA = R1</code></td><td>ينقص أولاً ثم يُستخدم <strong>(before)</strong></td></tr>
+                <tr><td>5</td><td><strong>Direct</strong></td><td><code>LD ADR</code></td><td><code>EA = ADR</code></td><td>وصول واحد للذاكرة</td></tr>
+                <tr><td>6</td><td><strong>Indirect</strong></td><td><code>LD @ADR</code></td><td><code>EA = M[ADR]</code></td><td>وصولان للذاكرة</td></tr>
+                <tr><td>7</td><td><strong>Relative</strong></td><td><code>LD $ADR</code></td><td><code>EA = PC + ADR</code></td><td><span class="badge badge-warning">انتبه!</span> PC = قيمة ما بعد Fetch</td></tr>
+                <tr><td>8</td><td><strong>Indexed</strong></td><td><code>LD ADR(XR)</code></td><td><code>EA = XR + ADR</code></td><td>يُجمع Index Register على ADR</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 class="mt-3">📊 مسألة Slide 18 التفاعلية — اضغط على أي Mode وشوف مسار القيمة بالأسهم!</h4>
+          [[DIAGRAM:addressing-example]]
+        `
+      },
+      {
+        id: 'c4-t5',
+        title: '5. ذاكرة الكاش (Cache Memory) و Locality و AMAT (Slides 19–23)',
+        hot: 'Final 2026',
+        open: false,
+        html: `
+          <p>مبدأ <strong>Locality of Reference</strong>: لو المعالج وصل للعنوان <code>X</code> في الزمن <code>t</code>، فهناك احتمال كبير جداً إنه يحتاج <code>X+1</code> قريباً! علشان كده بنجيب البلوك بالكامل (بيانات متجاورة) ونحطه في الذاكرة السريعة الصغيرة (<strong>Cache</strong>).</p>
+          [[DIAGRAM:cache-flow]]
+          <div class="callout callout-success mt-2">
+            <strong>⏱️ القوانين الأساسية للأداء:</strong><br>
+            • <strong>Hit Ratio (h)</strong> = عدد الـ Hits ÷ إجمالي الوصول للذاكرة &nbsp;|&nbsp; <strong>Miss Ratio</strong> = <code>1 − h</code><br>
+            • <strong>AMAT (Sequential — المعتمد في السلايد وامتحانات د. نهى!):</strong><br>
+            &nbsp;&nbsp;<code>AMAT = h × Tc + (1 − h) × (Tc + Tm)</code><br>
+            • <strong>مثال Slide 23:</strong> <code>Tc=100ns, Tm=1000ns, h=0.9</code> ⇒ <code>0.9×100 + 0.1×(100+1000) = 90 + 110 = 200 ns</code> (مقارنة بـ <code>1000 ns</code> بدون كاش!).<br>
+            • <strong>مثال Final 2026:</strong> <code>Tc=20ns, Tm=100ns, h=0.7</code> ⇒ <code>0.7×20 + 0.3×(20+100) = 14 + 36 = 50 ns</code>!
+          </div>
+        `
+      },
+      {
+        id: 'c4-t6',
+        title: '6. طرق ربط الكاش الثلاثة: Associative, Direct, Set-Associative (Slides 24–33)',
+        hot: 'أهم جزء عملي في الشابتر!',
+        open: false,
+        html: `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>الطريقة (Mapping)</th><th>تقسيم العنوان</th><th>المميزات / العيوب / السياسة</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1) Associative</strong></td><td>العنوان كله كـ Address في <em>Argument Register</em></td><td>أي كلمة في أي مكان. يخزن Address + Data معاً. عند الامتلاء يستبدل بـ <strong>FIFO</strong>.</td></tr>
+                <tr><td><strong>2) Direct</strong></td><td><code>[ Tag | Block | Word ]</code> (Index = Block+Word)</td><td>قاعدة البلوك: <code>Y = X mod N</code>. عيبه: كلمتان بنفس <strong>Index</strong> و Tag مختلف لا يمكن وجودهما معاً!</td></tr>
+                <tr><td><strong>3) Set-Associative</strong></td><td><code>[ Tag | Set | Word ]</code></td><td>خليط بين الاتنين! الكاش تُقسم إلى <strong>Sets</strong>، كل Set فيها <code>N</code> blocks (N-way). <code>Sets = CacheBlocks / N</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h4 class="mt-2">📊 مخطط تفاعلي: قارن بصرياً بين الطرق الثلاثة (Slides 25, 29, 32)</h4>
+          [[DIAGRAM:cache-mapping-viz]]
+          <div class="grid-2 mt-3">
+            <div class="callout callout-success" style="margin:0">
+              <strong>📝 مثال Direct Mapping (Slide 30):</strong><br>
+              RAM = <code>2²⁰</code> words, Cache = <code>32</code> blocks, Block = <code>16</code> words:<br>
+              a) RAM blocks = <code>2²⁰ / 2⁴ = 2¹⁶</code> blocks.<br>
+              b) <code>Word = 4</code> | <code>Block = 5</code> | <code>Tag = 20 − 5 − 4 = 11</code> bits.<br>
+              c) <code>0DB63₁₆ = 00001101101 <strong>10110</strong> 0011</code> ⇒ <strong>Block 22</strong>!
+            </div>
+            <div class="callout callout-purple" style="margin:0">
+              <strong>📝 مثال 4-Way Set-Associative (Slide 33):</strong><br>
+              RAM = <code>64M</code> words, Block = <code>64</code> words, Cache = <code>16K</code> blocks, <strong>4-way</strong>:<br>
+              • Address = <code>64M = 2²⁶</code> → <strong>26 bits</strong>.<br>
+              • Word = <code>64 = 2⁶</code> → <strong>6 bits</strong>.<br>
+              • Sets = <code>16K / 4 = 4K = 2¹²</code> → Set = <strong>12 bits</strong>.<br>
+              • Tag = <code>26 − (12 + 6)</code> = <strong>8 bits</strong>!
+            </div>
+          </div>
+          <h4 class="mt-3">🧮 الحاسبة الشاملة للشابتر الرابع: Direct / Set-Associative / Word-Byte / AMAT</h4>
           [[DIAGRAM:cache-calc]]
         `
       }
