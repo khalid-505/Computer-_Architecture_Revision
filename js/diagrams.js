@@ -1257,7 +1257,7 @@ window.Diagrams = (function () {
               <text x="115" y="${74+i*28}" text-anchor="middle" fill="var(--svg-highlight)" font-size="11.5" font-weight="800">Block ${i}</text>`).join('')}
             <!-- Main Memory (Right) -->
             <text x="485" y="48" text-anchor="middle" fill="var(--svg-wire-active)" font-size="11.5" font-weight="800">Main Memory Blocks</text>
-            {[0,1,2,10,11,12].map((b,i)=>`
+            ${[0,1,2,10,11,12].map((b,i)=>`
               <rect x="435" y="${56+i*28}" width="100" height="28" fill="var(--svg-box)" stroke="var(--svg-wire-active)" stroke-width="1.4"/>
               <text x="485" y="${74+i*28}" text-anchor="middle" fill="var(--svg-text)" font-size="11.5" font-weight="700">Block ${b}</text>`).join('')}
             <!-- Mapping Arrows (Direct) -->
