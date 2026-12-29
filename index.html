@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Computer Architecture Mastery | منصة احتراف معمارية الحاسوب — KH3LΞD ⚡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/print.css" />
+</head>
+<body>
+
+  <!-- ========================================================
+       STUNNING LANDING / ENTRY PAGE
+       ======================================================== -->
+  <section id="landing-page" class="landing-overlay">
+    <div class="landing-grid-bg"></div>
+    <svg class="circuit-decor" viewBox="0 0 1440 820" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M0 150 H260 L310 200 H540" stroke="var(--accent)" stroke-width="1.6" />
+      <circle cx="540" cy="200" r="5" fill="var(--accent)" />
+      <path d="M1440 180 H1180 L1120 240 H910" stroke="var(--accent-2)" stroke-width="1.6" />
+      <circle cx="910" cy="240" r="5" fill="var(--accent-2)" />
+      <path d="M0 640 H210 L270 580 H460" stroke="var(--success)" stroke-width="1.5" />
+      <circle cx="460" cy="580" r="4.5" fill="var(--success)" />
+      <path d="M1440 610 H1210 L1160 560 H980" stroke="var(--accent)" stroke-width="1.5" />
+      <circle cx="980" cy="560" r="4.5" fill="var(--accent)" />
+      <rect x="650" y="95" width="140" height="44" rx="8" stroke="var(--border-strong)" stroke-width="1.4" />
+      <text x="720" y="122" text-anchor="middle" fill="var(--text-muted)" font-family="JetBrains Mono, monospace" font-size="13">CPU 16-BIT BUS</text>
+    </svg>
+
+    <header class="landing-topbar">
+      <div class="brand-mark">
+        <div class="brand-logo">CA</div>
+        <div>
+          <div style="line-height:1.15">CompArch Mastery</div>
+          <small class="muted" style="font-size:0.74rem;font-weight:600">CS221 / CS321 — Dr. Noha Yehia</small>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="theme-picker">
+          <button class="btn btn-sm" data-theme-toggle type="button">🎨 الثيم</button>
+          <div class="theme-menu hidden" data-theme-menu></div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="App.enterPlatform('dashboard')" type="button">دخول المنصة 🚀</button>
+      </div>
+    </header>
+
+    <main class="landing-main">
+      <div class="hero-pill">
+        <span class="pulse-dot"></span>
+        <span>المرجع التفاعلي الشامل لمادة <strong class="en">Computer Architecture</strong> — جامعة بني سويف / الأهلية</span>
+      </div>
+
+      <h1 class="hero-title">
+        مادة معمارية الحاسوب<br />
+        <span class="gradient-text">من أصعب مادة.. لأسهل A+</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        ملخص ذكي عربي + إنجليزي للـ <strong>3 شباتر كاملة</strong>، رسومات دوائر تفاعلية بالـ SVG تتحكم فيها بإيدك،
+        <strong>كل امتحانات الميد والفاينل</strong> مع زرار ترجمة عربي جنب كل سؤال،
+        خريطة تركيز الدكتورة المبنية على تحليل فعلي للامتحانات، <strong>معمل Assembly كامل</strong>،
+        خرائط ذهنية وورقة ليلة الامتحان جاهزة للطباعة!
+      </p>
+
+      <div class="hero-cta-group">
+        <button class="btn btn-primary btn-lg" onclick="App.enterPlatform('dashboard')" type="button">
+          ابدأ رحلة التقفيل الآن ⚡
+        </button>
+        <button class="btn btn-lg" onclick="App.enterPlatform('simulator')" type="button">
+          🧪 جرّب معمل Assembly
+        </button>
+        <button class="btn btn-lg" onclick="App.enterPlatform('exams')" type="button">
+          📝 بنك الامتحانات (7 امتحانات)
+        </button>
+      </div>
+
+      <div class="asm-ticker" aria-hidden="true">
+        <div class="asm-ticker-track">
+          <span class="asm-ticker-chip">T0: AR ← PC</span>
+          <span class="asm-ticker-chip">T1: IR ← M[AR], PC ← PC+1</span>
+          <span class="asm-ticker-chip">LDA 2xxx / Axxx</span>
+          <span class="asm-ticker-chip">STA 3xxx / Bxxx</span>
+          <span class="asm-ticker-chip">BSA 5xxx / Dxxx</span>
+          <span class="asm-ticker-chip">ISZ 6xxx / Exxx</span>
+          <span class="asm-ticker-chip">CLA 7800</span>
+          <span class="asm-ticker-chip">CMA 7200</span>
+          <span class="asm-ticker-chip">INC 7020</span>
+          <span class="asm-ticker-chip">SPA 7010</span>
+          <span class="asm-ticker-chip">INP F800</span>
+          <span class="asm-ticker-chip">D5T4: M[AR] ← PC, AR ← AR+1</span>
+          <span class="asm-ticker-chip">T0: AR ← PC</span>
+          <span class="asm-ticker-chip">T1: IR ← M[AR], PC ← PC+1</span>
+          <span class="asm-ticker-chip">LDA 2xxx / Axxx</span>
+          <span class="asm-ticker-chip">STA 3xxx / Bxxx</span>
+          <span class="asm-ticker-chip">BSA 5xxx / Dxxx</span>
+          <span class="asm-ticker-chip">ISZ 6xxx / Exxx</span>
+          <span class="asm-ticker-chip">CLA 7800</span>
+          <span class="asm-ticker-chip">CMA 7200</span>
+          <span class="asm-ticker-chip">INC 7020</span>
+          <span class="asm-ticker-chip">SPA 7010</span>
+          <span class="asm-ticker-chip">INP F800</span>
+          <span class="asm-ticker-chip">D5T4: M[AR] ← PC, AR ← AR+1</span>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">3 + 1</div>
+          <div class="hero-stat-lbl">شباتر + ملخص Cache/RAM</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">7</div>
+          <div class="hero-stat-lbl">امتحانات حقيقية (ميد + فاينل)</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num" id="landing-q-count">250+</div>
+          <div class="hero-stat-lbl">سؤال مترجم ومحلول بالشرح</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">15+</div>
+          <div class="hero-stat-lbl">رسمة ومحاكاة تفاعلية</div>
+        </div>
+      </div>
+
+      <div class="landing-quick-grid">
+        <div class="quick-portal" onclick="App.enterPlatform('chapters')">
+          <div class="quick-portal-icon">📘</div>
+          <h3>شرح الـ 3 شباتر والرسومات</h3>
+          <p>ملخص مبسط، جداول مرتبة، ودوائر SVG تفاعلية لأصعب أجزاء المنهج.</p>
+        </div>
+        <div class="quick-portal" onclick="App.enterPlatform('exams')">
+          <div class="quick-portal-icon">🎯</div>
+          <h3>قسم الامتحانات الكامل</h3>
+          <p>4 ميد ترم + 3 فاينل بتواريخهم وسنواتهم + زرار ترجمة عربي لكل سؤال.</p>
+        </div>
+        <div class="quick-portal" onclick="App.enterPlatform('focus')">
+          <div class="quick-portal-icon">🔥</div>
+          <h3>خريطة تركيز الدكتورة</h3>
+          <p>تحليل إحصائي فعلي لنسب تكرار كل موضوع وأشهر أفخاخ الامتحانات.</p>
+        </div>
+        <div class="quick-portal" onclick="App.enterPlatform('simulator')">
+          <div class="quick-portal-icon">⚙️</div>
+          <h3>معمل Assembly والمحاكاة</h3>
+          <p>اكتب كود Morris Mano وشوف Pass 1/2 وتنفيذ الـ Registers لحظياً.</p>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer" style="position:relative;z-index:2;background:transparent">
+      <div class="footer-inner">
+        <div class="muted" style="font-size:0.86rem">
+          Computer Architecture Interactive Hub • Beni-Suef University / BSNU
+        </div>
+        <div class="footer-brand-sig">
+          <span class="muted" style="font-size:0.78rem;font-weight:600">Created by</span>
+          <span class="khaled-name">KH3LΞD</span>
+          <span class="khaled-bolt">⚡</span>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ========================================================
+       MAIN INTERACTIVE PLATFORM SHELL
+       ======================================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="App.toggleSidebar(false)"></div>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-mark" onclick="App.showLanding()">
+          <div class="brand-logo" style="width:36px;height:36px;font-size:0.9rem">CA</div>
+          <div>
+            <div style="font-size:0.96rem;line-height:1.15">CompArch Hub</div>
+            <small class="muted" style="font-size:0.7rem">CS221 &amp; CS321</small>
+          </div>
+        </div>
+        <button class="btn btn-icon btn-ghost" onclick="App.toggleSidebar(false)" title="إغلاق" style="display:none" id="sidebar-close-btn">✕</button>
+      </div>
+
+      <div class="sidebar-progress-box">
+        <div class="flex justify-between items-center" style="font-size:0.8rem;font-weight:700">
+          <span>تقدّم المذاكرة</span>
+          <span class="mono accent" id="sidebar-progress-pct">0%</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="sidebar-progress-fill" style="width:0%"></div>
+        </div>
+        <div class="muted" style="font-size:0.72rem;margin-top:0.35rem" id="sidebar-progress-sub">0 شابتر مكتمل • 0 بطاقة محفوظة</div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-group-title">الرئيسية</div>
+        <button class="nav-item" data-view="dashboard"><span class="nav-icon">🏠</span> لوحة التحكم</button>
+        <button class="nav-item" data-view="focus"><span class="nav-icon">🔥</span> خريطة تركيز الدكتورة <span class="nav-badge">هام</span></button>
+
+        <div class="nav-group-title">شرح المنهج والرسومات</div>
+        <button class="nav-item" data-view="ch1"><span class="nav-icon">1️⃣</span> Ch 1: RTL &amp; Micro-ops</button>
+        <button class="nav-item" data-view="ch2"><span class="nav-icon">2️⃣</span> Ch 2: Basic Computer</button>
+        <button class="nav-item" data-view="ch3"><span class="nav-icon">3️⃣</span> Ch 3: Assembly Prog.</button>
+        <button class="nav-item" data-view="bonus"><span class="nav-icon">⚡</span> ملحق Memory &amp; Cache</button>
+
+        <div class="nav-group-title">المعمل والخرائط</div>
+        <button class="nav-item" data-view="simulator"><span class="nav-icon">🧪</span> معمل المحاكاة و Assembly</button>
+        <button class="nav-item" data-view="decoder"><span class="nav-icon">🔎</span> فك تشفير الأوامر (Hex)</button>
+        <button class="nav-item" data-view="mindmaps"><span class="nav-icon">🧠</span> الخرائط الذهنية</button>
+
+        <div class="nav-group-title">المراجعة والامتحانات</div>
+        <button class="nav-item" data-view="exams"><span class="nav-icon">📝</span> بنك الامتحانات <span class="nav-badge">7</span></button>
+        <button class="nav-item" data-view="flashcards"><span class="nav-icon">🗂️</span> بطاقات المراجعة</button>
+        <button class="nav-item" data-view="cheatsheet"><span class="nav-icon">📄</span> ورقة ليلة الامتحان</button>
+      </nav>
+    </aside>
+
+    <!-- MAIN AREA -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn btn-icon menu-toggle" onclick="App.toggleSidebar(true)" title="القائمة" type="button">☰</button>
+          <div class="page-crumb" id="page-crumb">لوحة التحكم</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="search-trigger" onclick="App.openSearch()" type="button">
+            <span>🔍 <span class="search-text">ابحث في الشرح أو الامتحانات...</span></span>
+            <span class="kbd">Ctrl+K</span>
+          </button>
+          <div class="theme-picker">
+            <button class="btn btn-sm" data-theme-toggle type="button">🎨</button>
+            <div class="theme-menu hidden" data-theme-menu></div>
+          </div>
+          <button class="btn btn-sm btn-ghost no-print" onclick="App.showLanding()" title="صفحة البداية" type="button">🏠</button>
+        </div>
+      </header>
+
+      <main class="content-container" id="main-content">
+        <!-- Views rendered dynamically -->
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div class="muted" style="font-size:0.84rem">
+            Computer Architecture Mastery Hub • CS221 / CS321 — All 3 Chapters &amp; 7 Real Exams
+          </div>
+          <div class="footer-brand-sig">
+            <span class="muted" style="font-size:0.78rem;font-weight:600">Created by</span>
+            <span class="khaled-name">KH3LΞD</span>
+            <span class="khaled-bolt">⚡</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- SEARCH MODAL -->
+  <div id="search-modal" class="modal-overlay hidden" onclick="if(event.target===this) App.closeSearch()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <input type="text" id="global-search-input" class="form-input" style="flex:1;font-family:var(--font-ar)" placeholder="ابحث عن: BSA, Arithmetic Circuit, Adder, ORG, FGI, Overflow..." oninput="App.runSearch(this.value)" />
+        <button class="btn btn-sm btn-ghost" onclick="App.closeSearch()" type="button">✕</button>
+      </div>
+      <div class="modal-body" id="global-search-results">
+        <div class="muted text-center" style="padding:1.5rem">اكتب أي مصطلح إنجليزي أو عربي للبحث الفوري في الشباتر والأوامر وكل أسئلة الامتحانات ✨</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTE MODAL (For Mind Map Nodes) -->
+  <div id="note-modal" class="modal-overlay hidden" onclick="if(event.target===this) App.closeNoteModal()">
+    <div class="modal-box" style="max-width:520px">
+      <div class="modal-head">
+        <h3 id="note-modal-title" style="margin:0;font-size:1.05rem"></h3>
+        <button class="btn btn-sm btn-ghost" onclick="App.closeNoteModal()" type="button">✕</button>
+      </div>
+      <div class="modal-body" id="note-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- DATA & APP SCRIPTS (Classic scripts for 100% file:// offline compatibility) -->
+  <script src="js/data-chapters.js"></script>
+  <script src="js/data-exams.js"></script>
+  <script src="js/data-mindmaps.js"></script>
+  <script src="js/data-flashcards.js"></script>
+  <script src="js/diagrams.js"></script>
+  <script src="js/simulator.js"></script>
+  <script src="js/exams-ui.js"></script>
+  <script src="js/mindmaps-ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

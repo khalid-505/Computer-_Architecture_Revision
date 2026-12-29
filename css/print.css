@@ -1,0 +1,50 @@
+/* Print Stylesheet — Perfect 1–2 Page Exam Cheat Sheet */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 10pt !important;
+    line-height: 1.4 !important;
+  }
+  .sidebar, .topbar, .site-footer, .landing-overlay, .no-print, .sidebar-backdrop, .modal-overlay {
+    display: none !important;
+  }
+  .main-area {
+    margin-right: 0 !important;
+    width: 100% !important;
+  }
+  .content-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  .cs-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+  .cs-card, .card, .topic-card {
+    background: #fff !important;
+    color: #000 !important;
+    border: 1px solid #333 !important;
+    box-shadow: none !important;
+    padding: 8px !important;
+    break-inside: avoid;
+  }
+  table, th, td {
+    border: 1px solid #555 !important;
+    color: #000 !important;
+    background: #fff !important;
+    padding: 3px 5px !important;
+    font-size: 8.5pt !important;
+  }
+  code, pre {
+    background: #f3f4f6 !important;
+    color: #111 !important;
+    border: 1px solid #ccc !important;
+  }
+  .badge {
+    border: 1px solid #333 !important;
+    color: #000 !important;
+    background: #eee !important;
+  }
+  .topic-body { display: block !important; }
+}
