@@ -212,6 +212,8 @@ window.App = (function () {
   function renderChapter(mc, chId) {
     const ch = window.CHAPTERS_DATA[chId];
     const isDone = progress.completedChapters.includes(chId);
+    const chExamKey = 'Ch' + chId.replace('ch', '');
+    const chQCount = window.ExamsUI ? window.ExamsUI.getChRawCount(chExamKey) : 0;
     mc.innerHTML = `
       <div class="page-header">
         <div>
@@ -229,10 +231,11 @@ window.App = (function () {
 
       <div class="callout" style="border-right-color:${ch.color}">${ch.intro}</div>
 
-      <div class="flex gap-2 mb-2 no-print">
+      <div class="flex flex-wrap gap-2 mb-2 no-print">
         <button class="btn btn-sm" onclick="document.querySelectorAll('.topic-card').forEach(c=>c.classList.add('open'))">⊞ افتح كل الدروس</button>
         <button class="btn btn-sm" onclick="document.querySelectorAll('.topic-card').forEach(c=>c.classList.remove('open'))">⊟ اطوِ الكل</button>
         <button class="btn btn-sm btn-warning" onclick="MindMapsUI.setCh('${chId}'); App.navigate('mindmaps')">🧠 الخريطة الذهنية للشابتر</button>
+        <button class="btn btn-sm btn-success" onclick="document.getElementById('ch-practice-${chExamKey}')?.scrollIntoView({behavior:'smooth'})">🎯 تدرّب على أسئلة الامتحانات (${chQCount})</button>
       </div>
 
       ${ch.topics.map(t => `
@@ -245,9 +248,14 @@ window.App = (function () {
             <span class="topic-chevron">▼</span>
           </button>
           <div class="topic-body">${t.html}</div>
-        </div>`).join('')}`;
+        </div>`).join('')}
+
+      <div id="ch-practice-${chExamKey}" class="no-print"></div>`;
 
     window.Diagrams.hydrate(mc);
+    if (window.ExamsUI && window.ExamsUI.renderChapterPractice) {
+      window.ExamsUI.renderChapterPractice(chExamKey, document.getElementById(`ch-practice-${chExamKey}`));
+    }
   }
 
   /* ---------------- FOCUS HEATMAP (REAL DATA FROM 7 EXAMS!) ---------------- */

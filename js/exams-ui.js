@@ -238,6 +238,245 @@ window.ExamsUI = (function () {
     if (mc) render(mc);
   }
 
+  /* ============================================================
+     CHAPTER-END PRACTICE BANK (Dynamically pulled from all 7 exams!)
+     ============================================================ */
+  const chState = {}; // chKey -> { mode, topic, type, dedup, translateAll, answers: {}, openTrans: Set, expanded, containerId }
+
+  function getChState(chKey) {
+    if (!chState[chKey]) {
+      chState[chKey] = {
+        mode: 'practice',
+        topic: 'All',
+        qtype: 'All',
+        dedup: true,
+        translateAll: false,
+        answers: {},
+        openTrans: new Set(),
+        expanded: true,
+        containerId: `ch-practice-${chKey}`
+      };
+    }
+    return chState[chKey];
+  }
+
+  function normText(s) {
+    return String(s || '')
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function isContextualFollowup(qText) {
+    return /^(same|using)\b/i.test(String(qText || '').trim());
+  }
+
+  function shortExamLabel(ex) {
+    const yr = (ex.year || '').split('/')[1] ? ex.year.split('/')[1].trim() : ex.year;
+    const tag = ex.type === 'Final' ? 'Final' : 'Mid';
+    const mdl = ex.model ? ` ${ex.model.replace('Model ', 'M')}` : '';
+    const prog = ex.program && ex.program.toLowerCase().includes('med') ? ' Med'
+               : ex.program && ex.program.toLowerCase().includes('cyber') ? ' Cyb' : '';
+    return `${tag} ${yr}${mdl}${prog}`;
+  }
+
+  function collectChapterQuestions(chKey, dedup) {
+    const exams = window.EXAMS_DATA || [];
+    const all = [];
+    exams.forEach(ex => {
+      ex.questions.forEach(q => {
+        if (q.ch !== chKey) return;
+        all.push({
+          exam: ex,
+          q,
+          key: `${ex.id}:${q.id}`,
+          examLabel: shortExamLabel(ex),
+          sources: [shortExamLabel(ex)],
+          repeatCount: 1
+        });
+      });
+    });
+
+    if (!dedup) return { items: all, rawTotal: all.length, uniqueTotal: all.length };
+
+    const seen = new Map();
+    const unique = [];
+    all.forEach(item => {
+      const q = item.q;
+      // Never merge context-dependent follow-up questions ("Same (Q28)...", "Using Q32...")
+      if (isContextualFollowup(q.q)) {
+        unique.push({ ...item, sources: [...item.sources] });
+        return;
+      }
+      const optSig = q.opts ? Object.values(q.opts).join('|').toLowerCase().replace(/\s+/g, '') : '';
+      const sig = `${q.type}::${normText(q.q)}::${optSig}::${String(q.ans || '')}`;
+      if (seen.has(sig)) {
+        const existing = seen.get(sig);
+        existing.repeatCount++;
+        if (!existing.sources.includes(item.examLabel)) existing.sources.push(item.examLabel);
+      } else {
+        const clone = { ...item, sources: [...item.sources] };
+        seen.set(sig, clone);
+        unique.push(clone);
+      }
+    });
+    unique.sort((a, b) => b.repeatCount - a.repeatCount);
+    return { items: unique, rawTotal: all.length, uniqueTotal: unique.length };
+  }
+
+  function renderChapterPractice(chKey, containerEl) {
+    const st = getChState(chKey);
+    const el = containerEl || document.getElementById(st.containerId);
+    if (!el) return;
+
+    const rawData = collectChapterQuestions(chKey, false);
+    const dedupData = collectChapterQuestions(chKey, true);
+    const activeData = st.dedup ? dedupData : rawData;
+
+    const topics = ['All', ...new Set(rawData.items.map(it => it.q.topic))];
+    const filtered = activeData.items.filter(it =>
+      (st.topic === 'All' || it.q.topic === st.topic) &&
+      (st.qtype === 'All' || it.q.type === st.qtype)
+    );
+
+    const gradable = filtered.filter(it => it.q.type === 'mcq' || it.q.type === 'tf');
+    let answered = 0, correct = 0;
+    gradable.forEach(it => {
+      if (st.answers[it.key] !== undefined) {
+        answered++;
+        if (String(st.answers[it.key]) === String(it.q.ans)) correct++;
+      }
+    });
+
+    const maxRepeat = dedupData.items.reduce((m, it) => Math.max(m, it.repeatCount), 1);
+
+    el.innerHTML = `
+      <div class="card mt-4" id="ch-exam-section-${chKey}" style="border-color:var(--accent)">
+        <div class="flex flex-wrap justify-between items-center gap-2" style="padding-bottom:0.9rem;border-bottom:1px solid var(--border)">
+          <div>
+            <h2 class="card-title" style="margin:0;font-size:1.25rem">
+              🎯 تدرّب على أسئلة الامتحانات الخاصة بـ ${chKey}
+            </h2>
+            <p class="muted" style="margin:0.25rem 0 0;font-size:0.86rem">
+              مجمّعة تلقائياً من الـ <strong>7 امتحانات</strong> — إجمالي <strong>${rawData.rawTotal}</strong> سؤال (${dedupData.uniqueTotal} بدون تكرار${maxRepeat > 1 ? ` • أعلى تكرار: ${maxRepeat} امتحانات` : ''})
+            </p>
+          </div>
+          <button class="btn btn-sm ${st.expanded ? 'btn-ghost' : 'btn-primary'}" onclick="ExamsUI.chToggleExpand('${chKey}')" type="button">
+            ${st.expanded ? '⊟ طي الأسئلة' : '⊞ افتح أسئلة التدريب'}
+          </button>
+        </div>
+
+        ${st.expanded ? `
+          <div class="exam-toolbar mt-3" style="margin-bottom:0.9rem">
+            <div class="flex flex-wrap gap-2">
+              <button class="btn btn-sm ${st.mode==='practice'?'btn-success':''}" onclick="ExamsUI.chSetMode('${chKey}','practice')" type="button">🎯 اختبر نفسك</button>
+              <button class="btn btn-sm ${st.mode==='study'?'btn-primary':''}" onclick="ExamsUI.chSetMode('${chKey}','study')" type="button">📖 بالمود المحلول</button>
+              <button class="btn btn-sm ${st.dedup?'btn-warning':''}" onclick="ExamsUI.chToggleDedup('${chKey}')" type="button">
+                ${st.dedup ? `✨ بدون تكرار (${dedupData.uniqueTotal})` : `📚 كل التكرارات (${rawData.rawTotal})`}
+              </button>
+              <button class="btn btn-sm ${st.translateAll?'btn-primary':''}" onclick="ExamsUI.chToggleTranslateAll('${chKey}')" type="button">
+                🌐 ${st.translateAll ? 'إخفاء الترجمة' : 'ترجم الكل'}
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <select class="form-select" style="padding:0.35rem 0.6rem;font-size:0.82rem" onchange="ExamsUI.chSetTopic('${chKey}', this.value)">
+                ${topics.map(t => `<option value="${t}" ${t===st.topic?'selected':''}>${t==='All'?'كل المواضيع':t}</option>`).join('')}
+              </select>
+              <select class="form-select" style="padding:0.35rem 0.6rem;font-size:0.82rem" onchange="ExamsUI.chSetType('${chKey}', this.value)">
+                <option value="All" ${st.qtype==='All'?'selected':''}>كل الأنواع</option>
+                <option value="mcq" ${st.qtype==='mcq'?'selected':''}>MCQ</option>
+                <option value="tf" ${st.qtype==='tf'?'selected':''}>True / False</option>
+                <option value="written" ${st.qtype==='written'?'selected':''}>مقالي</option>
+              </select>
+            </div>
+          </div>
+
+          ${st.mode === 'practice' && gradable.length ? `
+            <div class="quiz-score-bar">
+              <div class="flex flex-wrap items-center gap-2">
+                <strong class="accent">درجتك في ${chKey}: <span class="mono">${correct} / ${gradable.length}</span></strong>
+                <span class="badge badge-neutral">أُجيب: ${answered} / ${gradable.length}</span>
+                ${answered ? `<span class="badge ${correct/answered>=0.7?'badge-success':'badge-danger'}">${Math.round((correct/answered)*100)}%</span>` : ''}
+              </div>
+              <button class="btn btn-sm btn-danger" onclick="ExamsUI.chReset('${chKey}')" type="button">↺ إعادة التدريب</button>
+            </div>` : ''}
+
+          <div>
+            ${filtered.length ? filtered.map((item, idx) => renderChapterQCard(chKey, st, item, idx)).join('') : '<div class="muted text-center" style="padding:1.5rem">مفيش أسئلة مطابقة للفلتر ده.</div>'}
+          </div>
+        ` : ''}
+      </div>`;
+  }
+
+  function renderChapterQCard(chKey, st, item, idx) {
+    const q = item.q;
+    const key = item.key;
+    const isTransOpen = st.translateAll || st.openTrans.has(key);
+    const chosen = st.answers[key];
+    const showSolution = st.mode === 'study' || chosen !== undefined;
+    let statusCls = '';
+    if (st.mode === 'practice' && chosen !== undefined && q.type !== 'written') {
+      statusCls = String(chosen) === String(q.ans) ? 'correct' : 'wrong';
+    }
+
+    let bodyHtml = '';
+    if (q.type === 'mcq') {
+      bodyHtml = `<div class="q-options">
+        ${Object.entries(q.opts).map(([letter, text]) => {
+          let cls = '';
+          if (showSolution && letter === q.ans) cls = 'is-correct';
+          else if (st.mode === 'practice' && chosen === letter && letter !== q.ans) cls = 'is-wrong';
+          return `<button class="q-opt ${cls}" onclick="ExamsUI.chAnswer('${chKey}','${key}','${letter}')" type="button">
+            <span class="q-opt-letter">${letter}.</span>
+            <span>${text}</span>
+          </button>`;
+        }).join('')}
+      </div>`;
+    } else if (q.type === 'tf') {
+      bodyHtml = `<div class="q-options" style="max-width:360px">
+        ${['True', 'False'].map(val => {
+          let cls = '';
+          if (showSolution && val === q.ans) cls = 'is-correct';
+          else if (st.mode === 'practice' && chosen === val && val !== q.ans) cls = 'is-wrong';
+          return `<button class="q-opt ${cls}" onclick="ExamsUI.chAnswer('${chKey}','${key}','${val}')" type="button">
+            <span>${val === 'True' ? '✅ True' : '❌ False'}</span>
+          </button>`;
+        }).join('')}
+      </div>`;
+    } else {
+      bodyHtml = `<div class="mt-2">
+        ${st.mode === 'study' ? q.solutionHtml : `<details class="card" style="padding:0.8rem"><summary style="cursor:pointer;font-weight:700;color:var(--accent)">👀 اعرض الحل النموذجي</summary><div class="mt-2">${q.solutionHtml}</div></details>`}
+      </div>`;
+    }
+
+    const srcBadges = st.dedup && item.repeatCount > 1
+      ? `<span class="badge badge-danger">🔥 تكرر ${item.repeatCount} امتحانات</span>` +
+        item.sources.slice(0, 4).map(s => `<span class="badge badge-neutral" style="font-size:0.68rem">${s}</span>`).join('') +
+        (item.sources.length > 4 ? `<span class="badge badge-neutral" style="font-size:0.68rem">+${item.sources.length - 4}</span>` : '')
+      : `<span class="badge badge-purple" style="font-size:0.7rem">${item.examLabel}</span>`;
+
+    return `
+      <div class="q-card ${statusCls}">
+        <div class="q-head">
+          <div class="flex items-center gap-1 flex-wrap">
+            <span class="q-num">#${idx + 1}</span>
+            <span class="badge badge-neutral">${q.topic}</span>
+            ${srcBadges}
+          </div>
+          <button class="translate-btn ${isTransOpen ? 'active' : ''}" onclick="ExamsUI.chToggleTranslate('${chKey}','${key}')" type="button">
+            🌐 ${isTransOpen ? 'إخفاء الترجمة' : 'ترجمة للعربي'}
+          </button>
+        </div>
+
+        <div class="q-en">${q.q}</div>
+        ${q.miniDiagram === 'arith' ? getArithMiniSVG() : ''}
+        ${isTransOpen ? `<div class="q-ar-box"><strong>الترجمة بالعربي:</strong> ${q.ar}</div>` : ''}
+        ${bodyHtml}
+        ${showSolution && q.exp ? `<div class="q-explain"><strong>💡 الشرح:</strong> ${q.exp}</div>` : ''}
+        ${showSolution && q.trap ? `<div class="q-trap"><strong>⚠️ تنبيه فخ:</strong> ${q.trap}</div>` : ''}
+      </div>`;
+  }
+
   return {
     render,
     setFilter: (f) => { filterType = f; refresh(); },
@@ -258,6 +497,30 @@ window.ExamsUI = (function () {
     resetQuiz: (examId) => {
       Object.keys(userAnswers).forEach(k => { if (k.startsWith(examId + ':')) delete userAnswers[k]; });
       refresh();
+    },
+    // Chapter-end practice exports
+    renderChapterPractice,
+    getChRawCount: (chKey) => collectChapterQuestions(chKey, false).rawTotal,
+    chToggleExpand: (chKey) => { const st = getChState(chKey); st.expanded = !st.expanded; renderChapterPractice(chKey); },
+    chSetMode: (chKey, m) => { getChState(chKey).mode = m; renderChapterPractice(chKey); },
+    chSetTopic: (chKey, t) => { getChState(chKey).topic = t; renderChapterPractice(chKey); },
+    chSetType: (chKey, t) => { getChState(chKey).qtype = t; renderChapterPractice(chKey); },
+    chToggleDedup: (chKey) => { const st = getChState(chKey); st.dedup = !st.dedup; renderChapterPractice(chKey); },
+    chToggleTranslateAll: (chKey) => { const st = getChState(chKey); st.translateAll = !st.translateAll; renderChapterPractice(chKey); },
+    chToggleTranslate: (chKey, key) => {
+      const st = getChState(chKey);
+      if (st.openTrans.has(key)) st.openTrans.delete(key); else st.openTrans.add(key);
+      renderChapterPractice(chKey);
+    },
+    chAnswer: (chKey, key, val) => {
+      const st = getChState(chKey);
+      if (st.mode !== 'practice') return;
+      st.answers[key] = val;
+      renderChapterPractice(chKey);
+    },
+    chReset: (chKey) => {
+      getChState(chKey).answers = {};
+      renderChapterPractice(chKey);
     }
   };
 })();
