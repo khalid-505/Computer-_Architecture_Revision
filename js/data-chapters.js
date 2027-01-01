@@ -9,7 +9,7 @@ window.CHAPTERS_DATA = {
     title: 'Chapter 1: Register Transfer and Microoperations',
     arTitle: 'لغة نقل المسجلات والعمليات الدقيقة (RTL)',
     slides: 'Slides 1 – 50',
-    examWeight: '≈ 38%',
+    examWeight: '≈ 31%',
     color: '#38bdf8',
     intro: 'الشابتر ده هو الأساس لكل حاجة جاية في المادة! بيعرفك إزاي الداتا بتتنقل بين الـ Registers جوه الـ CPU وإزاي نصمم الدوائر اللي بتعمل الجمع والطرح والمنطق والـ Shift. <strong>أكتر شابتر بييجي في الميد ترم</strong> برسومات وحسابات مضمونة 100%.',
     topics: [
@@ -48,7 +48,7 @@ window.CHAPTERS_DATA = {
       {
         id: 'c1-t2',
         title: '2. الـ Common Bus System وحسابات الـ MUX + نقل الذاكرة (RAM)',
-        hot: '7/7 امتحانات',
+        hot: '6/8 امتحانات',
         open: true,
         html: `
           <p>لو عندك <code>n</code> مسجل وعايز توصل كل مسجل بكل المسجلات التانية مباشرة هتحتاج <code>n(n-1)</code> سلك (تكلفة <code>O(n²)</code> غير عملية!). الحل: نعمل طريق مركزي واحد اسمه <strong>Common Bus</strong> باستخدام الـ <strong>Multiplexers (MUX)</strong>.</p>
@@ -105,7 +105,7 @@ window.CHAPTERS_DATA = {
       {
         id: 'c1-t4',
         title: '4. العمليات المنطقية (Logic Microoperations) وتطبيقاتها',
-        hot: '5/7 امتحانات',
+        hot: '7/8 امتحانات',
         open: false,
         html: `
           <p>العمليات المنطقية شغالة <strong>bit-wise</strong> (كل بت قصاد اللي مقابله). مع متغيرين ثنائيين يوجد <code>2^(2^n) = 16</code> دالة منطقية (من <code>F0</code> لـ <code>F15</code>)، لكن الهاردوير بينفذ 4 عمليات أساسية بس بـ <code>4×1 MUX</code>: <strong>AND (00), OR (01), XOR (10), Complement (11)</strong>.</p>
@@ -162,7 +162,7 @@ window.CHAPTERS_DATA = {
       {
         id: 'c1-t5',
         title: '5. عمليات الإزاحة (Shift Microoperations) والـ Overflow والـ ALSU',
-        hot: '6/7 امتحانات',
+        hot: '7/8 امتحانات',
         open: false,
         html: `
           <div class="table-wrap">
@@ -196,14 +196,14 @@ window.CHAPTERS_DATA = {
     title: 'Chapter 2: Basic Computer Organization and Design',
     arTitle: 'تنظيم وتصميم الكمبيوتر الأساسي (Morris Mano)',
     slides: 'Slides 51 – 88',
-    examWeight: '≈ 42%',
+    examWeight: '≈ 50%',
     color: '#818cf8',
     intro: 'قلب المادة كلها! بنتعرف هنا على الـ <strong>Basic Computer</strong> بذاكرة <code>4096 × 16</code>، و8 مسجلات أساسية، و25 تعليمة، ودورة تنفيذ الأمر (Instruction Cycle) من <code>T0</code> لحد <code>T6</code>، وتصميم بوابات التحكم في <code>AR</code> و<code>AC</code> و<code>Common Bus</code>.',
     topics: [
       {
         id: 'c2-t1',
         title: '1. المسجلات (Registers) وتحديد أحجامها في أي كمبيوتر',
-        hot: '7/7 امتحانات',
+        hot: '8/8 امتحانات',
         open: true,
         html: `
           <div class="table-wrap">
@@ -253,7 +253,7 @@ window.CHAPTERS_DATA = {
       {
         id: 'c2-t3',
         title: '3. وحدة التحكم (Hardwired vs Microprogrammed) ودورة الأمر (Instruction Cycle)',
-        hot: '5/7 امتحانات',
+        hot: '7/8 امتحانات',
         open: false,
         html: `
           <div class="table-wrap">
@@ -353,7 +353,7 @@ window.CHAPTERS_DATA = {
     title: 'Chapter 3: Programming the Basic Computer',
     arTitle: 'برمجة الكمبيوتر الأساسي (Assembly & Two-Pass Assembler)',
     slides: 'Slides 89 – 113',
-    examWeight: '≈ 15%',
+    examWeight: '≈ 13%',
     color: '#34d399',
     intro: 'الشابتر العملي الممتع اللي بيضمّنلك <strong>الأسئلة المقالية الكبيرة (10–15 درجة في الفاينل!)</strong>. هتتعلم تكتب Assembly على معمارية Morris Mano، تعمل Address Symbol Table في <strong>Pass 1</strong>، وتحول الكود لـ Hex Machine Code في <strong>Pass 2</strong>، وتفهم الـ Loops والـ Subroutines.',
     topics: [
@@ -479,7 +479,7 @@ END</pre>
       {
         id: 'c3-t3',
         title: '3. الـ Two-Pass Assembler (المخطط التفاعلي Pass 1 & Pass 2)',
-        hot: '7/7 امتحانات (MCQ + مقالي)',
+        hot: '4/8 امتحانات (MCQ + مقالي)',
         open: false,
         html: `
           <p>الـ Assembler بيحتاج يمر على البرنامج <strong>مرتين (Two Passes)</strong> عشان ممكن تعليمة في أول البرنامج تستدعي Label متعرف في آخره (Forward Reference)!</p>
@@ -556,7 +556,7 @@ HLT</pre>
     title: 'Chapter 4: Memory Organization',
     arTitle: 'تنظيم الذاكرة (RAM/ROM، أوضاع العنونة، والكاش)',
     slides: 'Slides 1 – 33',
-    examWeight: '≈ 12% (Final + Addressing)',
+    examWeight: '≈ 6% (2 Finals!)',
     color: '#fbbf24',
     intro: 'الشابتر ده بيغطي أنواع الذاكرة (<strong>RAM / ROM</strong>)، الهرم الذاكري (<strong>Memory Hierarchy</strong>)، الفرق بين <strong>Word</strong> و<strong>Byte-addressable</strong>، الـ <strong>8 Addressing Modes</strong> بالمسألة الرقمية الكاملة، وكل تفاصيل <strong>Cache Memory</strong> وطرق الربط التلاتة (<strong>Associative, Direct, Set-Associative</strong>) مع آلة حاسبة ومخططات SVG تفاعلية!',
     topics: [

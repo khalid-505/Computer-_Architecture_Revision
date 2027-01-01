@@ -13,6 +13,23 @@ window.Simulator = (function () {
   };
 
   const PRESETS = {
+    final4: {
+      name: 'Final #4 (Dec 2026 Medical): R = A + 2B − C',
+      code: `ORG 200
+LDA C
+CMA
+INC
+ADD B
+ADD B
+ADD A
+STA R
+HLT
+A, DEC 25
+B, DEC 18
+C, DEC 30
+R, DEC 0
+END`
+    },
     sub83: {
       name: 'Ch3 Slide 98: Subtract (83 − (−23)) = 106',
       code: `ORG 100

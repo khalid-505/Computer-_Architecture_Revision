@@ -22,7 +22,7 @@ window.App = (function () {
     simulator: 'معمل المحاكاة و Assembly',
     decoder: 'فك تشفير أوامر 16-bit (Hex/Binary)',
     mindmaps: 'الخرائط الذهنية التفاعلية',
-    exams: 'بنك الامتحانات الحقيقية (7 امتحانات)',
+    exams: 'بنك الامتحانات الحقيقية (8 امتحانات)',
     flashcards: 'بطاقات المراجعة السريعة',
     cheatsheet: 'ورقة ليلة الامتحان (جاهزة للطباعة)'
   };
@@ -52,6 +52,8 @@ window.App = (function () {
     const totalQ = (window.EXAMS_DATA || []).reduce((s, e) => s + e.questions.length, 0);
     const lqc = document.getElementById('landing-q-count');
     if (lqc) lqc.textContent = totalQ;
+    const neb = document.getElementById('nav-exams-badge');
+    if (neb) neb.textContent = (window.EXAMS_DATA || []).length;
     updateProgressUI();
   }
 
@@ -178,7 +180,7 @@ window.App = (function () {
         <h3 class="card-title">🗺️ خطة المذاكرة الموصى بها لليلة الامتحان (4 شباتر كاملة)</h3>
         <div class="grid-4 mt-2">
           <div class="quick-portal" onclick="App.navigate('ch1')"><div class="quick-portal-icon">1️⃣</div><h3>Ch 1: RTL &amp; Circuits</h3><p>ارسم واتحكم في Adder-Subtractor و Arithmetic Circuit و Bus MUX و Shift Overflow.</p></div>
-          <div class="quick-portal" onclick="App.navigate('ch2')"><div class="quick-portal-icon">2️⃣</div><h3>Ch 2: Basic Computer</h3><p>أعلى وزن (49%): تصنيف Hex، أحجام المسجلات، دورة T0–T5، ومعادلات AR/PC.</p></div>
+          <div class="quick-portal" onclick="App.navigate('ch2')"><div class="quick-portal-icon">2️⃣</div><h3>Ch 2: Basic Computer</h3><p>أعلى وزن (50%): تصنيف Hex، أحجام المسجلات، دورة T0–T5، ومعادلات AR/PC.</p></div>
           <div class="quick-portal" onclick="App.navigate('ch3')"><div class="quick-portal-icon">3️⃣</div><h3>Ch 3: Assembly</h3><p>المقالي بـ 10 درجات: Symbol Table، ترجمة Hex، وكتابة A−B+2C و Loops.</p></div>
           <div class="quick-portal" onclick="App.navigate('ch4')"><div class="quick-portal-icon">4️⃣</div><h3>Ch 4: Memory Org.</h3><p>RAM/ROM، الهرم الذاكري، 8 أوضاع عنونة، Cache Mapping و AMAT.</p></div>
         </div>
@@ -199,10 +201,10 @@ window.App = (function () {
         <div class="card" style="margin:0">
           <h3 class="card-title">🎯 ابدأ بحل أحدث الامتحانات</h3>
           <div class="flex flex-wrap gap-2 mt-2">
+            <button class="btn btn-sm btn-danger" onclick="App.navigate('exams',{examId:'final-2026-fall-medical'})">🎓 Final Dec 2026 (Medical)</button>
             <button class="btn btn-sm btn-danger" onclick="App.navigate('exams',{examId:'final-2026-spring-bsu'})">🎓 Final Spring 2026</button>
             <button class="btn btn-sm btn-warning" onclick="App.navigate('exams',{examId:'mid-2026-fall-model-b'})">⏱ Midterm Fall 2026 (Model B)</button>
             <button class="btn btn-sm" onclick="App.navigate('exams',{examId:'final-2025-fall-bsnu'})">🎓 Final Fall 2025</button>
-            <button class="btn btn-sm" onclick="App.navigate('exams',{examId:'mid-2025-fall-model-a'})">⏱ Midterm Fall 2025 (Model A)</button>
           </div>
         </div>
       </div>`;

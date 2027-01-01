@@ -1,5 +1,5 @@
 /* ============================================================
-   Exams UI — Complete Exam Hub (7 Real Exams)
+   Exams UI — Complete Exam Hub (Dynamic Real Exams)
    Filters + Arabic Translate Toggle per Question +
    Study Mode (with explanations) vs Practice Quiz Mode
    ============================================================ */
@@ -98,8 +98,8 @@ window.ExamsUI = (function () {
         </div>
         <div class="flex flex-wrap gap-2">
           <button class="btn btn-sm ${filterType==='All'?'btn-primary':''}" onclick="ExamsUI.setFilter('All')">الكل (${exams.length})</button>
-          <button class="btn btn-sm ${filterType==='Midterm'?'btn-primary':''}" onclick="ExamsUI.setFilter('Midterm')">ميد ترم (4)</button>
-          <button class="btn btn-sm ${filterType==='Final'?'btn-primary':''}" onclick="ExamsUI.setFilter('Final')">فاينل (3)</button>
+          <button class="btn btn-sm ${filterType==='Midterm'?'btn-primary':''}" onclick="ExamsUI.setFilter('Midterm')">ميد ترم (${exams.filter(e=>e.type==='Midterm').length})</button>
+          <button class="btn btn-sm ${filterType==='Final'?'btn-primary':''}" onclick="ExamsUI.setFilter('Final')">فاينل (${exams.filter(e=>e.type==='Final').length})</button>
         </div>
       </div>
 
@@ -358,7 +358,7 @@ window.ExamsUI = (function () {
               🎯 تدرّب على أسئلة الامتحانات الخاصة بـ ${chKey}
             </h2>
             <p class="muted" style="margin:0.25rem 0 0;font-size:0.86rem">
-              مجمّعة تلقائياً من الـ <strong>7 امتحانات</strong> — إجمالي <strong>${rawData.rawTotal}</strong> سؤال (${dedupData.uniqueTotal} بدون تكرار${maxRepeat > 1 ? ` • أعلى تكرار: ${maxRepeat} امتحانات` : ''})
+              مجمّعة تلقائياً من الـ <strong>${(window.EXAMS_DATA || []).length} امتحانات</strong> — إجمالي <strong>${rawData.rawTotal}</strong> سؤال (${dedupData.uniqueTotal} بدون تكرار${maxRepeat > 1 ? ` • أعلى تكرار: ${maxRepeat} امتحانات` : ''})
             </p>
           </div>
           <button class="btn btn-sm ${st.expanded ? 'btn-ghost' : 'btn-primary'}" onclick="ExamsUI.chToggleExpand('${chKey}')" type="button">

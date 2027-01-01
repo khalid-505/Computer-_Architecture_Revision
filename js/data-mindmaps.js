@@ -23,7 +23,7 @@ window.MINDMAPS_DATA = {
       {
         title: '2. Common Bus & Memory Transfers',
         color: '#818cf8',
-        hot: '7/7 امتحانات',
+        hot: '6/8 امتحانات',
         items: [
           { label: 'Direct Cost vs Bus', code: 'n(n-1) = O(n²)', note: 'ربط كل المسجلات ببعض مباشرة مكلف جداً، عشان كده بنستخدم <strong>Common Bus</strong> واحد مركزي.' },
           { label: 'MUX Bus Laws ★', code: 'K registers × N bits', note: '<strong>عدد الـ MUX</strong> = عدد البتات (<code>N</code>)<br><strong>حجم كل MUX</strong> = عدد المسجلات × 1 (<code>K × 1</code>)<br><strong>عدد خطوط الاختيار</strong> = <code>log₂(K)</code><br><strong>عرض الـ Data Bus</strong> = <code>N</code> bits.' },
@@ -59,7 +59,7 @@ window.MINDMAPS_DATA = {
       {
         title: '5. Shift Microoperations & ALSU',
         color: '#fb7185',
-        hot: '6/7 امتحانات',
+        hot: '7/8 امتحانات',
         items: [
           { label: 'Logical Shift (shl/shr)', code: 'Serial input = 0', note: 'البت اللي بيدخل جديد دايماً <code>0</code>.' },
           { label: 'Circular Shift (cil/cir)', code: 'Wrap-around bit', note: 'البت اللي بيخرج من طرف بيلف ويدخل من الطرف التاني بدون ما يضيع أي بت.' },
@@ -80,7 +80,7 @@ window.MINDMAPS_DATA = {
       {
         title: '1. Memory & Registers Sizes',
         color: '#38bdf8',
-        hot: '7/7 امتحانات',
+        hot: '8/8 امتحانات',
         items: [
           { label: 'BC Memory', code: '4096 × 16 (2^12 words)', note: 'الذاكرة 4096 كلمة × 16 بت. لذلك عنوان الذاكرة يحتاج <strong>12 بت</strong>.' },
           { label: 'Address Registers (12-bit)', code: 'PC (12), AR (12)', note: 'في أي كمبيوتر ذاكرته <code>2^k</code> كلمة: عرض <code>PC = AR = Address Bus = k</code> bits.' },
@@ -105,7 +105,7 @@ window.MINDMAPS_DATA = {
       {
         title: '3. Control Unit & Instruction Cycle',
         color: '#818cf8',
-        hot: '5/7 امتحانات',
+        hot: '7/8 امتحانات',
         items: [
           { label: 'Hardwired vs Microprogrammed', code: 'Gates vs Control Memory', note: 'الـ Hardwired أسرع بس تعديله يحتاج تغيير أسلاك. الـ Microprogrammed أسهل في التعديل عبر تحديث الـ Control Memory.' },
           { label: 'Fetch Phase (T0, T1)', code: 'T0: AR←PC | T1: IR←M[AR], PC←PC+1', note: 'إزاي تتأكد؟ <code>IR ← M[PC]</code> غلط! لازم تعدي الأول على <code>AR</code>.' },
@@ -150,7 +150,7 @@ window.MINDMAPS_DATA = {
       {
         title: '1. Syntax & Pseudo-Instructions',
         color: '#38bdf8',
-        hot: '7/7 امتحانات',
+        hot: '4/4 فاينل',
         items: [
           { label: '3 Columns per Line', code: 'Label, | Instruction | /Comment', note: 'الـ Label بيكون حتى 3 حروف وبينتهي بفاصلة <code>,</code>.' },
           { label: 'Indirect MRI Syntax ★', code: 'ADD X I', note: 'حرف الـ <code>I</code> بيتكتب <strong>في الآخر بعد اسم المتغير</strong>! مثال: <code>BUN FUN I</code>.' },
